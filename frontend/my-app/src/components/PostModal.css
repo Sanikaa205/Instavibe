@@ -1,0 +1,545 @@
+/* ============================================
+   MODAL BACKDROP - Dark Overlay
+   ============================================ */
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: backdropFadeIn 0.2s ease-out;
+  padding: 20px;
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(4px);
+  }
+}
+
+/* ============================================
+   MODAL CONTAINER
+   ============================================ */
+
+.modal-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  max-height: 90vh;
+  background: var(--card-bg);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: modalSlideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Close Button */
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  z-index: 10;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.modal-close-btn:hover {
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
+}
+
+.modal-close-btn:active {
+  transform: scale(0.95);
+}
+
+.close-icon {
+  font-size: 24px;
+}
+
+/* ============================================
+   MODAL MAIN - Two Column Layout
+   ============================================ */
+
+.modal-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ============================================
+   IMAGE SECTION - Left Side
+   ============================================ */
+
+.modal-image-section {
+  flex: 1;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 300px;
+  overflow: hidden;
+}
+
+.modal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: imageZoomIn 0.3s ease-out;
+}
+
+@keyframes imageZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================
+   INFO SECTION - Right Side
+   ============================================ */
+
+.modal-info-section {
+  flex: 0 0 340px;
+  background: var(--card-bg);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border-color);
+  max-height: calc(90vh);
+  overflow-y: auto;
+}
+
+/* Scrollbar Styling */
+.modal-info-section::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-info-section::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-info-section::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.modal-info-section::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ============================================
+   MODAL HEADER
+   ============================================ */
+
+.modal-header {
+  padding: 16px;
+  flex-shrink: 0;
+}
+
+.modal-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.modal-user-meta {
+  min-width: 0;
+}
+
+.modal-username {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-time {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin: 4px 0 0 0;
+}
+
+/* Divider */
+.modal-divider {
+  height: 1px;
+  background: var(--border-color);
+  flex-shrink: 0;
+}
+
+/* ============================================
+   CAPTION & MUSIC SECTION
+   ============================================ */
+
+.modal-caption-section {
+  padding: 12px 16px;
+  flex-shrink: 0;
+}
+
+.modal-caption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+  word-break: break-word;
+}
+
+.modal-music-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--hover-bg);
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.music-note {
+  font-size: 16px;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+}
+
+.music-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.music-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-artist {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin: 2px 0 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================
+   COMMENTS SECTION
+   ============================================ */
+
+.modal-comments-section {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.modal-comment {
+  padding: 8px 16px;
+  animation: commentSlideIn 0.2s ease-out;
+}
+
+@keyframes commentSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.comment-author {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.comment-text {
+  font-size: 13px;
+  color: var(--text-primary);
+  margin: 4px 0 0 0;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* ============================================
+   MODAL FOOTER - Actions
+   ============================================ */
+
+.modal-footer {
+  padding: 8px 16px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.modal-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  font-size: 20px;
+  transition: all 0.2s ease;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+}
+
+.modal-action-btn:hover {
+  background: var(--hover-bg);
+  transform: scale(1.1);
+}
+
+.modal-action-btn.liked {
+  animation: heartBeat 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes heartBeat {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.3);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.modal-heart {
+  font-size: 20px;
+  color: #e0245e;
+  display: flex;
+  align-items: center;
+}
+
+.modal-icon {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.modal-likes {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* ============================================
+   COMMENT INPUT SECTION
+   ============================================ */
+
+.modal-comment-input-section {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.modal-comment-input {
+  flex: 1;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border 0.2s ease;
+  background: var(--input-bg);
+  color: var(--text-primary);
+}
+
+.modal-comment-input:focus {
+  background: var(--bg-primary);
+  border-color: var(--primary-color);
+}
+
+.modal-comment-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.modal-comment-btn {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 14px;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+}
+
+.modal-comment-btn:hover:not(:disabled) {
+  background: var(--hover-bg);
+}
+
+.modal-comment-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 900px) {
+  .modal-container {
+    max-width: 95%;
+  }
+
+  .modal-info-section {
+    flex: 0 0 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-backdrop {
+    padding: 16px;
+  }
+
+  .modal-container {
+    max-height: 95vh;
+  }
+
+  .modal-main {
+    flex-direction: column;
+    max-height: 95vh;
+  }
+
+  .modal-image-section {
+    flex: 0 0 auto;
+    max-height: 50vh;
+    min-width: unset;
+    width: 100%;
+    border-bottom: 1px solid #efefef;
+  }
+
+  .modal-info-section {
+    flex: 0 0 auto;
+    max-height: 45vh;
+    border-left: none;
+    border-top: 1px solid #efefef;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-container {
+    border-radius: 12px;
+  }
+
+  .modal-close-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+
+  .modal-image-section {
+    max-height: 45vh;
+  }
+
+  .modal-info-section {
+    max-height: 50vh;
+    flex: 0 0 auto;
+  }
+
+  .modal-header,
+  .modal-caption-section,
+  .modal-footer,
+  .modal-comment-input-section {
+    padding: 12px;
+  }
+
+  .modal-action-btn {
+    padding: 6px;
+    font-size: 18px;
+  }
+
+  .modal-comment {
+    padding: 6px 12px;
+  }
+}
+
