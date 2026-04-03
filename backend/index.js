@@ -1,3 +1,4 @@
+require("dotenv").config();
 let express = require("express");
 let multer = require("multer");
 let { MongoClient, ObjectId } = require("mongodb");
@@ -13,25 +14,14 @@ cloudinary.config({
     api_secret: "y1AvPNInmkgXv0jz3iXKZtgGwZI"
 });
 
-
-
 const app = express();
 app.use(express.json());
 app.use('/uploads', express.static('uploads'));
 app.use(cors());
 
-
 const url = "mongodb://0.0.0.0:27017";
 
-// let storage=multer.diskStorage(
-//     {
-//         destination:(req,file,cb)=>cb(null,"uploads/"),
-//         filename:(req,file,cb)=>cb(null,Date.now()+path.extname(file.originalname))
-//     }
-// );
-
 let storage = new CloudinaryStorage({cloudinary});
-
 let dalal=multer({storage});
 
 app.post("/upload",dalal.single("file"),(req,res)=>{
@@ -47,13 +37,12 @@ app.post("/upload",dalal.single("file"),(req,res)=>{
         upload_time:new Date()
     };
     
-    // Add music field if provided (backward compatible)
-    if(req.body.music){
-        try{
-            obj.music = JSON.parse(req.body.music);
-        }catch(e){
-            console.log("Music parsing error:", e);
-        }
+    // Add optional music fields if provided
+    if(req.body.youtubeVideoId) {
+        obj.youtubeVideoId = req.body.youtubeVideoId;
+    }
+    if(req.body.songTitle) {
+        obj.songTitle = req.body.songTitle;
     }
 
 collection.insertOne(obj)
@@ -61,7 +50,6 @@ collection.insertOne(obj)
 .catch((err)=>{res.send(err)})
 
 });
-
 
 app.get("/files", (req, res) => {
   let client = new MongoClient(url);
@@ -84,7 +72,6 @@ app.delete("/delete/:id",(req,res)=>{
   let _id = new ObjectId(id);
   collec.findOne({_id})
   .then((obj)=>{
-    // fs.promises.unlink(uploads/${obj.file_name});
     cloudinary.uploader.destroy(obj.file_name);
     return collec.deleteOne({_id})
   })
@@ -92,6 +79,51 @@ app.delete("/delete/:id",(req,res)=>{
   .catch((err)=> res.send(err));
 });
 
+// YouTube Music Search API
+app.get("/search-youtube", async (req, res) => {
+  const query = req.query.q;
+  const YOUTUBE_API_KEY = process.env.YOUTUBE_API_KEY;
+
+  if (!YOUTUBE_API_KEY) {
+    console.error("ERROR: YOUTUBE_API_KEY not set in .env file");
+    return res.status(500).json({ error: "YouTube API key not configured", data: [] });
+  }
+
+  if (!query || !query.trim()) {
+    return res.json({ data: [] });
+  }
+
+  try {
+    const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&q=${encodeURIComponent(query)}&maxResults=8&key=${YOUTUBE_API_KEY}`;
+    const response = await fetch(searchUrl);
+    
+    if (!response.ok) {
+      console.error(`YouTube API error: ${response.status}`);
+      return res.status(500).json({ error: "YouTube API error", data: [] });
+    }
+
+    const data = await response.json();
+    
+    if (!data.items) {
+      return res.json({ data: [] });
+    }
+
+    const transformedData = {
+      data: data.items.map((item) => ({
+        videoId: item.id.videoId,
+        title: item.snippet.title,
+        thumbnail: item.snippet.thumbnails.medium.url,
+        channel: item.snippet.channelTitle,
+      })),
+    };
+
+    res.json(transformedData);
+  } catch (error) {
+    console.error("YouTube search error:", error);
+    res.status(500).json({ error: "Failed to search YouTube", data: [] });
+  }
+});
+
 app.listen(3000, () => {
-  console.log("running on http://localhost:3000");
+  console.log("✅ InstaVibe Backend running on http://localhost:3000");
 });

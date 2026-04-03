@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { AiOutlineClose, AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 import { BiComment } from "react-icons/bi";
 import { BiShare } from "react-icons/bi";
-import { LuMusic } from "react-icons/lu";
+import MusicPlayer from "./MusicPlayer";
 import "./PostModal.css";
 
 function PostModal({ post, onClose }) {
@@ -97,15 +97,7 @@ function PostModal({ post, onClose }) {
             {/* Caption & Music */}
             <div className="modal-caption-section">
               <p className="modal-caption">{post.caption}</p>
-              {post.music && (
-                <div className="modal-music-section">
-                  <LuMusic className="music-note" />
-                  <div className="music-details">
-                    <p className="music-title">{post.music.title}</p>
-                    <p className="music-artist">{post.music.artist}</p>
-                  </div>
-                </div>
-              )}
+              {post.youtubeVideoId && <MusicPlayer post={post} />}
             </div>
 
             {/* Comments Section */}

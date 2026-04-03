@@ -1,23 +1,87 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import axios from "axios";
-import MusicSelector from "./MusicSelector";
 import "./Styles.css";
+import "./MusicStyles.css";
 
 function CreatePost(props) {
   const [file, setFile] = useState(null);
   const [username, setUsername] = useState("");
   const [caption, setCaption] = useState("");
   const [message, setMessage] = useState("");
-  const [selectedMusic, setSelectedMusic] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  
+  // Music state
+  const [musicQuery, setMusicQuery] = useState("");
+  const [musicResults, setMusicResults] = useState([]);
+  const [isSearching, setIsSearching] = useState(false);
+  const [showMusicDropdown, setShowMusicDropdown] = useState(false);
+  const [selectedMusic, setSelectedMusic] = useState(null);
+  const debounceTimeoutRef = useRef(null);
+  const musicContainerRef = useRef(null);
 
   const handleFileChange = (e) => {
     setFile(e.target.files[0]);
   };
 
+  // Debounced music search
+  const debouncedMusicSearch = useCallback(async (query) => {
+    if (debounceTimeoutRef.current) {
+      clearTimeout(debounceTimeoutRef.current);
+    }
+
+    if (!query.trim()) {
+      setMusicResults([]);
+      setShowMusicDropdown(false);
+      return;
+    }
+
+    debounceTimeoutRef.current = setTimeout(async () => {
+      setIsSearching(true);
+      try {
+        const response = await axios.get(
+          `http://localhost:3000/search-youtube?q=${encodeURIComponent(query)}`
+        );
+        setMusicResults(response.data.data || []);
+        setShowMusicDropdown(true);
+      } catch (error) {
+        console.error("Music search error:", error);
+        setMusicResults([]);
+      } finally {
+        setIsSearching(false);
+      }
+    }, 350);
+  }, []);
+
+  const handleMusicSearch = (e) => {
+    const query = e.target.value;
+    setMusicQuery(query);
+    debouncedMusicSearch(query);
+  };
+
   const handleSelectMusic = (music) => {
     setSelectedMusic(music);
+    setMusicQuery("");
+    setMusicResults([]);
+    setShowMusicDropdown(false);
   };
+
+  const handleRemoveMusic = () => {
+    setSelectedMusic(null);
+  };
+
+  // Close dropdown on click outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (musicContainerRef.current && !musicContainerRef.current.contains(event.target)) {
+        setShowMusicDropdown(false);
+      }
+    };
+
+    if (showMusicDropdown) {
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => document.removeEventListener("mousedown", handleClickOutside);
+    }
+  }, [showMusicDropdown]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -31,8 +95,10 @@ function CreatePost(props) {
     formData.append("file", file);
     formData.append("username", username);
     formData.append("caption", caption);
+    
     if (selectedMusic) {
-      formData.append("music", JSON.stringify(selectedMusic));
+      formData.append("youtubeVideoId", selectedMusic.videoId);
+      formData.append("songTitle", selectedMusic.title);
     }
 
     try {
@@ -45,6 +111,7 @@ function CreatePost(props) {
       setCaption("");
       setFile(null);
       setSelectedMusic(null);
+      setMusicQuery("");
       setTimeout(() => setMessage(""), 3000);
     } catch (error) {
       console.error(error);
@@ -86,10 +153,66 @@ function CreatePost(props) {
           {file && <p className="file-selected">• {file.name}</p>}
         </div>
 
-        <MusicSelector
-          onSelectMusic={handleSelectMusic}
-          selectedMusic={selectedMusic}
-        />
+        {/* Music Search Section */}
+        <div className="music-search-section" ref={musicContainerRef}>
+          <label className="music-search-label">🎵 Add Music (Optional)</label>
+          
+          {selectedMusic ? (
+            <div className="selected-music-box">
+              <div className="selected-music-info">
+                <p className="selected-music-title">{selectedMusic.title}</p>
+                <p className="selected-music-channel">{selectedMusic.channel}</p>
+              </div>
+              <button
+                type="button"
+                className="remove-music-btn"
+                onClick={handleRemoveMusic}
+              >
+                ✕
+              </button>
+            </div>
+          ) : (
+            <>
+              <input
+                type="text"
+                placeholder="Search for a song..."
+                value={musicQuery}
+                onChange={handleMusicSearch}
+                onFocus={() => musicQuery && setShowMusicDropdown(true)}
+                className="music-search-input"
+                disabled={isLoading}
+                autoComplete="off"
+              />
+              {isSearching && <span className="music-loading">Searching...</span>}
+
+              {showMusicDropdown && (
+                <div className="music-dropdown">
+                  {musicResults.length > 0 ? (
+                    <ul className="music-results-list">
+                      {musicResults.map((music) => (
+                        <li
+                          key={music.videoId}
+                          className="music-result-item"
+                          onClick={() => handleSelectMusic(music)}
+                        >
+                          <img src={music.thumbnail} alt={music.title} className="music-thumbnail" />
+                          <div className="music-result-info">
+                            <p className="music-result-title">{music.title}</p>
+                            <p className="music-result-channel">{music.channel}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : musicQuery.trim() ? (
+                    <div className="no-music-results">No videos found</div>
+                  ) : (
+                    <div className="music-helper-text">Type to search...</div>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+        </div>
 
         <button
           type="submit"

@@ -7,6 +7,7 @@ import "./Styles.css";
 function ShowPost(props) {
   const [files, setFiles] = useState([]);
   const [selectedPost, setSelectedPost] = useState(null);
+  const [activeMusic, setActiveMusic] = useState(null);
 
   useEffect(() => {
     fetchFiles();
@@ -38,6 +39,14 @@ function ShowPost(props) {
       .catch((error) => {
         console.error("Error deleting file", error);
       });
+  };
+
+  const handleMusicActivate = (postId) => {
+    setActiveMusic(postId);
+  };
+
+  const handleMusicDeactivate = () => {
+    setActiveMusic(null);
   };
 
   return (

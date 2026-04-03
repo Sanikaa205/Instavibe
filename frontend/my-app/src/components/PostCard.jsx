@@ -154,10 +154,9 @@ function PostCard({ post, onOpenModal, onDelete }) {
         <p className="post-caption">
           <strong>{post.username}</strong> {post.caption}
         </p>
-        {post.music && (
+        {post.youtubeVideoId && (
           <div className="post-music-tag">
-            <LuMusic className="music-icon" />
-            <span>{post.music.title}</span>
+            🎵 {post.songTitle || "Music included"}
           </div>
         )}
       </div>

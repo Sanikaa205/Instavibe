@@ -1,7 +1,6 @@
 import React, { useRef, useState } from "react";
 import axios from "axios";
-import MusicSelector from "./MusicSelector";
-import "./Click.css"
+import "./Click.css";
 
 const Click = ({ onClose, onUpload }) => {
   const videoRef = useRef(null);
@@ -9,7 +8,6 @@ const Click = ({ onClose, onUpload }) => {
   const [username, setUsername] = useState("");
   const [caption, setCaption] = useState("");
   const [photoTaken, setPhotoTaken] = useState(false);
-  const [selectedMusic, setSelectedMusic] = useState(null);
 
   const startCamera = async () => {
     try {
@@ -42,9 +40,6 @@ const Click = ({ onClose, onUpload }) => {
     formData.append("file", blob, "photo.png"); 
     formData.append("username", username);
     formData.append("caption", caption);
-    if (selectedMusic) {
-      formData.append("music", JSON.stringify(selectedMusic));
-    }
   
     try {
       await axios.post("http://localhost:3000/upload", formData, {
@@ -55,7 +50,6 @@ const Click = ({ onClose, onUpload }) => {
       setUsername("");
       setCaption("");
       setPhotoTaken(false);
-      setSelectedMusic(null);
       onUpload(); 
       onClose(); 
     } catch (error) {
@@ -101,11 +95,6 @@ const Click = ({ onClose, onUpload }) => {
             value={caption}
             onChange={(e) => setCaption(e.target.value)}
           /><br/>
-          
-          <MusicSelector
-            onSelectMusic={setSelectedMusic}
-            selectedMusic={selectedMusic}
-          />
 
           <button className="upload-button" onClick={handleSubmit}>Upload Post</button>
         </>

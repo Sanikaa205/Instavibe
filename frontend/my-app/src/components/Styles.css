@@ -1,33 +1,67 @@
 /* ============================================
-   CSS VARIABLES - THEME SYSTEM
+   CSS VARIABLES - PREMIUM DESIGN SYSTEM
    ============================================ */
 
 :root {
-  /* Light Mode (Default) */
+  /* Light Mode (Default) - Premium Palette */
   --bg-primary: #ffffff;
-  --bg-secondary: #fafafa;
-  --text-primary: #262626;
-  --text-secondary: #999999;
+  --bg-secondary: #f8f9fb;
+  --text-primary: #1a1a1a;
+  --text-secondary: #757575;
+  --text-tertiary: #999999;
   --card-bg: #ffffff;
-  --border-color: #e5e5e5;
-  --primary-color: #667eea;
-  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --shadow-light: rgba(0, 0, 0, 0.08);
-  --shadow-medium: rgba(0, 0, 0, 0.12);
-  --hover-bg: #f0f0f0;
-  --input-bg: #fafafa;
+  --border-color: #e8eaed;
+  --border-subtle: #f0f2f5;
+  
+  /* Premium Gradient & Colors */
+  --primary-color: #6366f1;
+  --primary-light: #818cf8;
+  --primary-dark: #4f46e5;
+  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --accent-gradient: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+  --warm-gradient: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+  
+  /* Shadows - Layered & Sophisticated */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 15px 40px rgba(0, 0, 0, 0.15);
+  --shadow-light: rgba(0, 0, 0, 0.04);
+  --shadow-medium: rgba(0, 0, 0, 0.08);
+  
+  /* Interactive States */
+  --hover-bg: #f3f4f6;
+  --input-bg: #f8f9fb;
+  --input-bg-hover: #ffffff;
+  --focus-ring: rgba(99, 102, 241, 0.1);
+  
+  /* Semantic Colors */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+  --like-color: #ec4899;
+  
+  /* Transitions */
+  --transition-speed: 0.2s;
+  --transition-timing: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 body.dark-mode {
-  /* Dark Mode */
-  --bg-primary: #121212;
-  --bg-secondary: #1e1e1e;
-  --text-primary: #ffffff;
-  --text-secondary: #b3b3b3;
-  --card-bg: #1e1e1e;
-  --border-color: #303030;
-  --hover-bg: #262626;
-  --input-bg: #262626;
+  /* Dark Mode - Premium */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --card-bg: #1e293b;
+  --border-color: #334155;
+  --border-subtle: #475569;
+  --hover-bg: #334155;
+  --input-bg: #334155;
+  --input-bg-hover: #475569;
+  --focus-ring: rgba(99, 102, 241, 0.2);
 }
 
 /* ============================================
@@ -49,6 +83,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   background: var(--bg-secondary);
   color: var(--text-primary);
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -61,7 +96,7 @@ body {
 .app-header {
   width: 100%;
   background: var(--card-bg);
-  padding: 12px 0;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
@@ -70,7 +105,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-sm);
+}
+
+body.dark-mode .app-header {
+  background: rgba(30, 41, 59, 0.95);
 }
 
 @keyframes headerSlide {
@@ -116,9 +157,9 @@ body {
   cursor: pointer;
   font-size: 20px;
   color: var(--text-secondary);
-  transition: all 0.2s ease;
+  transition: all var(--transition-speed) var(--transition-timing);
   padding: 8px;
-  border-radius: 50%;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -127,6 +168,11 @@ body {
 .theme-toggle:hover {
   color: var(--text-primary);
   background: var(--hover-bg);
+  transform: scale(1.05);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
 }
 
 /* ============================================
@@ -177,11 +223,13 @@ main {
   align-items: center;
   justify-content: center;
   min-height: 400px;
-  color: #999;
+  color: var(--text-tertiary);
   font-size: 16px;
   text-align: center;
   padding: 40px 20px;
   animation: fadeIn 0.3s ease;
+  flex-direction: column;
+  gap: 12px;
 }
 
 @keyframes fadeIn {
@@ -218,16 +266,18 @@ main {
 }
 
 .create-post-container h2 {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   text-align: center;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
 }
 
 .upload-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 /* Form Inputs */
@@ -235,26 +285,34 @@ main {
 .caption-input {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
   font-size: 14px;
   font-family: inherit;
   outline: none;
-  transition: all 0.2s ease;
+  transition: all var(--transition-speed) var(--transition-timing);
   background: var(--input-bg);
   color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.text-input:hover,
+.caption-input:hover {
+  background: var(--input-bg-hover);
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow-sm);
 }
 
 .text-input:focus,
 .caption-input:focus {
   background: var(--bg-primary);
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+  box-shadow: 0 0 0 3px var(--focus-ring), var(--shadow-md);
 }
 
 .text-input::placeholder,
 .caption-input::placeholder {
-  color: var(--text-secondary);
+  color: var(--text-tertiary);
 }
 
 .caption-input {
@@ -270,25 +328,27 @@ main {
 
 .file-input {
   width: 100%;
-  padding: 12px 14px;
+  padding: 14px 14px;
   border: 2px dashed var(--border-color);
-  border-radius: 6px;
+  border-radius: 10px;
   background: var(--input-bg);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--transition-speed) var(--transition-timing);
   font-size: 14px;
   color: var(--text-secondary);
 }
 
 .file-input:hover {
-  border-color: var(--primary-color);
+  border-color: var(--primary-light);
   background: var(--bg-primary);
   color: var(--primary-color);
+  box-shadow: var(--shadow-sm);
 }
 
 .file-input:focus {
   outline: none;
   border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .file-selected {
@@ -301,25 +361,45 @@ main {
 /* Upload Button */
 .upload-button {
   width: 100%;
-  padding: 11px 16px;
+  padding: 12px 16px;
   background: var(--primary-gradient);
   border: none;
   color: white;
-  font-size: 14px;
-  font-weight: 700;
-  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 2px 8px var(--shadow-medium);
+  transition: all var(--transition-speed) var(--transition-timing);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.2);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.upload-button:hover:not(:disabled)::before {
+  opacity: 1;
 }
 
 .upload-button:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  box-shadow: var(--shadow-lg);
 }
 
 .upload-button:active:not(:disabled) {
   transform: translateY(0);
+  box-shadow: var(--shadow-md);
 }
 
 .upload-button:disabled {
@@ -329,19 +409,20 @@ main {
 
 /* Messages */
 .message {
-  padding: 12px 14px;
-  border-radius: 6px;
-  font-size: 13px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 14px;
   font-weight: 500;
   text-align: center;
   margin-top: 12px;
   animation: messageSlide 0.3s ease;
+  backdrop-filter: blur(4px);
 }
 
 @keyframes messageSlide {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-10px);
   }
   to {
     opacity: 1;
@@ -350,15 +431,15 @@ main {
 }
 
 .message.success {
-  background: #d4edda;
-  color: #155724;
-  border: 1px solid #c3e6cb;
+  background: rgba(16, 185, 129, 0.1);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 .message.error {
-  background: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
+  background: rgba(239, 68, 68, 0.1);
+  color: #991b1b;
+  border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
 /* ============================================
@@ -372,54 +453,70 @@ main {
   padding: 28px;
   border-bottom: 1px solid var(--border-color);
   animation: formSlideDown 0.3s ease-out;
+  box-shadow: var(--shadow-xs);
 }
 
 .search-user-container h2 {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   text-align: center;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
 }
 
 .search-user-container > div {
   display: flex;
-  gap: 8px;
+  gap: 12px;
 }
 
 .search-input {
   flex: 1;
-  padding: 11px 14px;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
   font-size: 14px;
   outline: none;
-  transition: all 0.2s ease;
+  transition: all var(--transition-speed) var(--transition-timing);
   background: var(--input-bg);
   color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.search-input:hover {
+  border-color: var(--primary-light);
+  background: var(--input-bg-hover);
+  box-shadow: var(--shadow-sm);
 }
 
 .search-input:focus {
   background: var(--bg-primary);
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+  box-shadow: 0 0 0 3px var(--focus-ring), var(--shadow-md);
 }
 
 .search-btn {
   flex: 0 0 auto;
-  padding: 11px 20px;
+  padding: 12px 24px;
   background: var(--primary-gradient);
   color: white;
   border: none;
-  border-radius: 6px;
-  font-weight: 700;
+  border-radius: 10px;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 8px var(--shadow-medium);
+  transition: all var(--transition-speed) var(--transition-timing);
+  box-shadow: var(--shadow-md);
+  font-size: 15px;
+  letter-spacing: 0.3px;
 }
 
 .search-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  box-shadow: var(--shadow-lg);
+}
+
+.search-btn:active {
+  transform: translateY(0);
 }
 
 .search-results {
