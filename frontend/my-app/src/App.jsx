@@ -49,9 +49,6 @@ const App = () => {
     } else if (page === "search") {
       setShowSearchUser(true);
       setShowCreate(false);
-    } else if (page === "profile") {
-      setShowSearchUser(false);
-      setShowCreate(false);
     }
   };
 
